@@ -122,7 +122,7 @@ foreach ($members["result"] as $member) {
             $removeDate=$member["memberships"][0]["disaffiliateDate"];
 
             if ($memberType=="accocieret") {
-                $memberType=="associeret";
+                $memberType="associeret";
             }
             if (empty($member["addresses"])) {
                 echo $member["name"]." ".$memberID." har ingen adresse, så ingen kommunekode\n";
