@@ -50,7 +50,7 @@ $body = curl_exec($ch);
 if ($body === false) fail('kunne ikke hente listen: ' . curl_error($ch));
 $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 curl_close($ch);
-if ($code != 200) fail("portalen svarede HTTP $code" . ($code == 404 ? ' (er udtrækket slået til?)' : ''));
+if ($code != 200) fail("portalen svarede HTTP $code" . ($code == 404 ? ' (udtrækket er slået fra i portalen, eller adressen er forkert)' : ''));
 $data = json_decode($body, true);
 if (!is_array($data) || !is_array($data['members'] ?? null) || !is_array($data['removed'] ?? null)) {
     fail('uventet svar fra portalen');
