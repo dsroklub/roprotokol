@@ -7,3 +7,7 @@ adminpassword=dsr
 
 loginuser=apacheauth
 loginpw=XXXX
+
+; medlemsportalen (medlemsportal/update.php, documentation/medlemsportal-member-sync.md)
+;medlemsportal_url=https://<portal>/api/integrations/roprotokol/members
+;medlemsportal_token=
