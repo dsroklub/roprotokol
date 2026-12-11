@@ -86,6 +86,10 @@ foreach ($members["result"] as $member) {
     if (isset($member["memberships"][0]["membershipCategory"]["membershipCategoryGroup"]["description"])) {
         $membercareType=$member["memberships"][0]["membershipCategory"]["membershipCategoryGroup"]["description"];
         $memberType=mb_strtolower($membercareType);
+        // MemberCares stavemåde; her, så både nye og eksisterende medlemmer får "associeret".
+        if ($memberType=="accocieret") {
+            $memberType="associeret";
+        }
     }
 
     if (isset($dbrowers[$memberID]) and is_null($dbrowers[$memberID]["RemoveDate"])) {
@@ -121,9 +125,6 @@ foreach ($members["result"] as $member) {
             $joinDate=$member["memberships"][0]["applicationDate"];
             $removeDate=$member["memberships"][0]["disaffiliateDate"];
 
-            if ($memberType=="accocieret") {
-                $memberType=="associeret";
-            }
             if (empty($member["addresses"])) {
                 echo $member["name"]." ".$memberID." har ingen adresse, så ingen kommunekode\n";
             } else if (empty($member["addresses"][0]["municipality"])) {
