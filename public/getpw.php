@@ -22,7 +22,6 @@ if ($res) {
             $result= $stmt->get_result();
             if ($result && $r=$result->fetch_assoc()) {
                 $pw=$r['newpassword'];
-                error_log("old pw= $pw");
             }
         } else {
             error_log("get pw error: ".$link->error);
@@ -30,7 +29,6 @@ if ($res) {
         if (empty($pw) or $pw="xxx" or ($pw[0]=='$')) { // transferred htpasswd hashes
             $pw = generate_password();
             $hpw= '{SHA}' . base64_encode(sha1($pw, TRUE));
-            //            error_log("new  pw= $pw $hpw");
                 if ($istmt = $link->prepare(
                     "REPLACE INTO authentication (password,newpassword,member_id)  SELECT ?,?,id FROM Member WHERE MemberId=?")) {
                     error_log("now Bind");

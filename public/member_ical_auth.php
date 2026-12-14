@@ -5,7 +5,6 @@ require_once '../phplib/vendor/autoload.php';
 $secret=$config['secret'];
 $token=$_GET['token'];
 $user=$_GET['user'];
-error_log("secret= $secret user=$user token=$token");
 
 $s="
 SELECT owner.MemberId AS owner, event.name, BoatCategory.Name as boat_category,start_time,end_time,

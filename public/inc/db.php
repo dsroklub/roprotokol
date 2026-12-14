@@ -27,9 +27,9 @@ function generate_password($len = 10) {
    $res = '';
    for ($i = 0; $i < $len; $i++) {
 	if ($i % 2 == 0) {
-	   $res .= $konsonanter[ mt_rand(0, 18) ];
+	   $res .= $konsonanter[ random_int(0, 18) ];
         } else {
-           $res .= $vokaler[ mt_rand(0, 5) ];
+           $res .= $vokaler[ random_int(0, 5) ];
 	}
    }
    return $res;
