@@ -639,6 +639,14 @@ CREATE TABLE IF NOT EXISTS authentication (
   FOREIGN KEY (member_id) REFERENCES Member(id)
 );
 
+-- Links til at vælge et nyt password (public/getpw.php og public/resetpw.php). Kun hashen af nøglen gemmes.
+CREATE TABLE IF NOT EXISTS password_reset (
+  member_id             INTEGER NOT NULL PRIMARY KEY,
+  token_hash            CHAR(64) NOT NULL UNIQUE,
+  created               DATETIME NOT NULL,
+  FOREIGN KEY (member_id) REFERENCES Member(id) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS cox_log (
   timestamp             DATETIME,
   member_id           VARCHAR(10),

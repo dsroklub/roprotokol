@@ -21,18 +21,4 @@ function sql_connect() {
   return $link;
 }
 
-function generate_password($len = 10) {
-   $vokaler = array('a', 'e', 'i', 'o', 'u', 'y');
-   $konsonanter = array('b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'm', 'n', 'p', 'q', 'r', 's', 't', 'v', 'w', 'x', 'z');
-   $res = '';
-   for ($i = 0; $i < $len; $i++) {
-	if ($i % 2 == 0) {
-	   $res .= $konsonanter[ mt_rand(0, 18) ];
-        } else {
-           $res .= $vokaler[ mt_rand(0, 5) ];
-	}
-   }
-   return $res;
-}
-
 $link=sql_connect();
