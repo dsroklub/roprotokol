@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyt password – DSR</title>
+<style>
+  body { font-family: sans-serif; margin: 2em 5%; max-width: 30em; }
+  h1 { color: red; }
+  label { display: block; margin-top: 1em; }
+  input { font-size: 1em; padding: 0.3em; width: 100%; box-sizing: border-box; }
+  button { margin-top: 1em; font-size: 1em; padding: 0.4em 1em; }
+  .error { color: #b00; }
+</style>
+</head>
+<body>
+<h1>Vælg nyt password</h1>
+<form id="form">
+  <label for="pw">Nyt password, mindst 8 tegn</label>
+  <input id="pw" type="password" autocomplete="new-password" minlength="8" maxlength="200" required>
+  <label for="pw2">Gentag password</label>
+  <input id="pw2" type="password" autocomplete="new-password" minlength="8" maxlength="200" required>
+  <button type="submit">Gem password</button>
+</form>
+<p id="message" class="error" role="status"></p>
+<p id="done" hidden>Dit nye password er gemt. Log ind med dit medlemsnummer og det nye password på <a href="/">forsiden</a>.</p>
+<script>
+  // Nøglen står efter # i linket, så den aldrig sendes med, når siden hentes.
+  var token = location.hash.slice(1);
+  // Sættes linket ind i en fane, der allerede viser siden, skifter kun det efter #: læs siden igen.
+  window.addEventListener("hashchange", function () { location.reload(); });
+  var form = document.getElementById("form");
+  var message = document.getElementById("message");
+  if (!/^[0-9a-f]{64}$/.test(token)) {
+    form.hidden = true;
+    message.textContent = "Linket er ikke helt. Brug linket fra mailen, eller bed om et nyt.";
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pw = document.getElementById("pw").value;
+    if (pw !== document.getElementById("pw2").value) {
+      message.textContent = "De to passwords er ikke ens.";
+      return;
+    }
+    message.textContent = "";
+    fetch("resetpw.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: token, pw: pw })
+    }).then(function (r) {
+      return r.json();
+    }).then(function (r) {
+      if (r.status === "ok") {
+        form.hidden = true;
+        document.getElementById("done").hidden = false;
+        history.replaceState(null, "", location.pathname);
+      } else {
+        message.textContent = r.message;
+      }
+    }).catch(function () {
+      message.textContent = "Det mislykkedes at gemme dit password. Prøv igen.";
+    });
+  });
+</script>
+</body>
+</html>

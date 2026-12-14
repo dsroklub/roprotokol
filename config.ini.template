@@ -7,3 +7,6 @@ adminpassword=dsr
 
 loginuser=apacheauth
 loginpw=XXXX
+
+; adresse i links i mails, fx til nyt password (standard https://aftaler.danskestudentersroklub.dk)
+;baseurl=https://aftaler.danskestudentersroklub.dk

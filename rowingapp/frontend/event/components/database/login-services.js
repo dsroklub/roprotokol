@@ -5,9 +5,9 @@ angular.module('eventApp.database.login-services', []).service('LoginService', f
 
   this.getpw = function(data) {
     $http.post('/public/getpw.php', data).then(function(r) {
-      alert("password er sendt");
+      alert(r.data.status == "ok" ? "Du har fået en mail med et link, hvor du kan vælge et nyt password" : (r.data.message || "Det mislykkedes at sende mailen"));
     },function(r) {
-      alert("Det mislykkedes at sende nyt password");
+      alert("Det mislykkedes at sende mailen");
     });
   }
 

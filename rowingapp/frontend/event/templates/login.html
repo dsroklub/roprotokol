@@ -5,14 +5,14 @@
 
 <h1 ng-show="current_user.member_id">Velkommen {{current_user.name}} ({{current_user.member_id}})</h1>
 <form name="eventLogin" ng-hide="ccurrentuser.user.member_id">
-  <h2>Hvis du ikke har fået et password</h2>
+  <h2>Hvis du ikke har et password, eller har glemt det</h2>
   
   <div>
     <label for="event.deltager">Mit medlemsnummer er</label>
     <input autocomplete="off" id="member" name="member" type="text" ng-model="login.member"  required />
   </div>  
   <br>
-  <button class="login" ng-click="getpw()" class="green">Send mit password</button>
+  <button class="login" ng-click="getpw()" class="green">Send mig et link til nyt password</button>
 </form>
   
 <form name="newpw" ng-show="ccurrentuser.user.member_id && ccurrentuser.user.member_id!='baadhal'">  
