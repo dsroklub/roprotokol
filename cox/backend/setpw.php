@@ -11,9 +11,9 @@ $memberId=$cuser;
 $hpw= '{SHA}' . base64_encode(sha1($pw, TRUE));
 
 if ($istmt = $rodb->prepare(
-    "UPDATE authentication SET password=?,newpassword=? WHERE member_id in (SELECT id from Member where MemberId=?)")) {
+    "UPDATE authentication SET password=?,newpassword=NULL WHERE member_id in (SELECT id from Member where MemberId=?)")) {
                 error_log("now Bind");
-                $istmt->bind_param('sss', $hpw,$pw,$memberId) || error_log($rodb->error);
+                $istmt->bind_param('ss', $hpw,$memberId) || error_log($rodb->error);
                 error_log("now EXE");
                 $istmt->execute() || error_log("pw update error: ". $rodb->error);
 } else {
